@@ -178,6 +178,7 @@ ul { margin: 0; }
       radial-gradient(500px 260px at 100% 0%, var(--glow-1), transparent 70%),
       var(--surface);
   }
+  .projects-grid .project:last-child:nth-child(even) { grid-column: 1 / -1; }
   .project-num {
     font-size: 13px; font-weight: 800; letter-spacing: .1em; margin-bottom: 14px;
     background: linear-gradient(90deg, var(--accent), var(--accent-2));

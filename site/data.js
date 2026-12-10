@@ -1,116 +1,151 @@
 // ─────────────────────────────────────────────────────────────
 // 포트폴리오 내용은 이 파일 하나만 수정하면 됩니다.
 // 웹페이지와 PDF가 모두 이 데이터로 만들어집니다.
-// 아래 내용은 전부 "예시"입니다. 본인 내용으로 바꿔주세요.
 // ─────────────────────────────────────────────────────────────
 window.PORTFOLIO = {
   profile: {
-    name: "홍길동",
-    role: "AI 개발자 · LLM / NLP",
+    name: "조강영",
+    role: "AI 엔지니어 · LLM 서비스 / 의료 AI",
     summary:
-      "언어모델을 '데모'가 아니라 '운영되는 서비스'로 만드는 데 관심이 많은 개발자입니다. " +
-      "RAG 구조 설계부터 평가 지표 설계, 운영 중 품질 모니터링까지 직접 해왔고, " +
-      "모든 기술적 결정의 배경과 결과를 문서로 남겨 팀과 공유합니다.",
-    // 첫 화면에 크게 보여줄 핵심 성과 (3~4개 권장, 필요 없으면 [])
+      "서울대학교병원에서 OCR과 LLM으로 의료문서를 요약·구조화하는 AI 진료지원 서비스를 만들고 실제 진료 현장에서 운영해 왔습니다. " +
+      "금융·공공 데이터 엔지니어링, 의료영상 AI 연구, 식약처 인허가 임상연구까지 5년 넘게 데이터와 AI를 '현장에서 쓰이는 형태'로 만드는 일을 해왔고, " +
+      "연구계획서부터 결과보고서까지 기술적 결정과 근거를 문서로 남기는 데 익숙합니다.",
     highlights: [
-      { value: "84%", label: "RAG 챗봇 정답률 (62% → 84%)" },
-      { value: "0.86", label: "공고 분류 모델 F1" },
-      { value: "1.4s", label: "평균 응답 시간 (3.1s → 1.4s)" }
+      { value: "약 10분", label: "신초진 환자 진료 전 정보 검토 시간 (기존 40~60분)" },
+      { value: "특허 등록", label: "AI 기반 PET 영상 분석 방법 (제10-2818384호)" },
+      { value: "5년+", label: "의료·금융·공공 분야 AI·데이터 실무" }
     ],
     contacts: [
-      { label: "Email", value: "you@example.com", url: "mailto:you@example.com" },
-      { label: "GitHub", value: "github.com/your-id", url: "https://github.com/your-id" },
-      { label: "Blog", value: "your-id.github.io/blog", url: "https://your-id.github.io/blog" }
+      { label: "GitHub", value: "github.com/rebero-aithe", url: "https://github.com/rebero-aithe" }
     ]
   },
 
-  // 공고의 필수·우대 키워드와 같은 단어를 쓰면 서류 검토 때 잘 보입니다.
   skills: [
-    { group: "Language", items: ["Python", "SQL", "TypeScript"] },
-    { group: "LLM / NLP", items: ["Transformer (BERT, GPT, LLaMA)", "RAG", "Prompt Engineering", "Fine-tuning (LoRA)"] },
-    { group: "Framework", items: ["LangChain", "LlamaIndex", "Hugging Face Transformers", "FastAPI"] },
-    { group: "LLM API", items: ["OpenAI API", "Ollama", "Hugging Face Inference"] },
-    { group: "Infra / Ops", items: ["Docker", "GitHub Actions", "Vector DB (FAISS, Qdrant)", "모니터링 대시보드"] }
+    { group: "LLM / NLP", items: ["LLM 기반 문서 요약·구조화", "Prompt Engineering", "OCR 전처리·후처리 파이프라인"] },
+    { group: "Data Engineering", items: ["Python", "데이터 구축·가공", "의료데이터 비식별화", "연구용 데이터 파이프라인"] },
+    { group: "AI / Analysis", items: ["의료영상(PET) 정량 분석", "고객 세분화(Customer Segmentation)", "AI 모델 성능 평가"] },
+    { group: "Infra / Ops", items: ["클라우드 분석 환경 구성", "데이터 접근 권한·보안 관리", "AI 서비스 운영·유지보수"] },
+    { group: "Domain", items: ["의료 AI", "식약처(MFDS) 인허가 임상연구", "금융 마이데이터"] }
   ],
 
-  // 프로젝트는 "문제 → 접근 → 결과 → 의사결정 기록" 순서로 쓰는 것을 권장합니다.
   projects: [
     {
-      title: "채용공고 Q&A RAG 챗봇",
-      period: "2025.03 – 2025.08",
-      role: "개인 프로젝트 · 설계/개발/운영 100%",
-      summary: "구직자가 채용공고에 대해 자연어로 질문하면 공고 원문을 근거로 답하는 챗봇",
-      problem: "공고마다 근무조건 표기 방식이 달라, 구직자가 원하는 정보를 찾는 데 시간이 오래 걸림",
+      title: "HIS.AI — LLM 기반 AI 진료지원 서비스",
+      period: "2023.11 – 2026.07",
+      role: "서울대학교병원 헬스케어AI연구원 · OCR/LLM 파이프라인 설계 및 서비스 운영",
+      summary: "신초진 환자의 진료의뢰서와 외부 의무기록 스캔본을 자동으로 구조화·요약해 의료진의 검토 업무를 줄이는 AI 진료지원 시스템",
+      problem: "의료진이 진료 전에 스캔된 외부 의무기록을 직접 읽고 입력해야 해서, 환자 한 명당 정보 검토에 40~60분이 걸림",
       approach: [
-        "공고를 섹션 단위로 청킹하고 메타데이터(지역, 시급, 근무시간)를 함께 색인",
-        "하이브리드 검색(BM25 + 임베딩)과 리랭커를 조합해 검색 품질 개선",
-        "답변에 근거 문장을 함께 보여줘 환각 여부를 사용자가 확인할 수 있게 설계"
+        "OCR 모델을 검토·선정하고, 인식 성능을 높이기 위한 전처리·후처리 파이프라인 개발",
+        "LLM 기반 의료문서 요약 및 구조화 프롬프트 설계",
+        "간호사·진료의·정보보호팀과 협업해 실제 진료 흐름을 분석하고 시스템 요구사항 도출",
+        "의료진 인터뷰와 시연으로 피드백을 모아 기능 개선, 운영·유지보수까지 담당"
       ],
       results: [
-        "자체 평가셋 200문항 기준 정답률 62% → 84%",
-        "평균 응답 시간 3.1초 → 1.4초 (캐싱, 프롬프트 축소)"
+        "진료 전 정보 검토 시간 약 40~60분 → 약 10분",
+        "반복적인 문서 검토·입력 부담을 줄이는 진료지원 프로세스를 실제 임상 현장에 적용"
       ],
-      decisions: "고정 길이 청킹 대신 섹션 청킹을 택한 이유와 실험 결과를 블로그에 정리",
-      stack: ["Python", "LangChain", "FAISS", "OpenAI API", "FastAPI"],
-      links: [
-        { label: "GitHub", url: "https://github.com/your-id/job-rag" },
-        { label: "실험 기록", url: "https://your-id.github.io/blog/rag-chunking" }
-      ]
+      decisions: "진료 흐름 분석 결과와 사용자 피드백을 요구사항으로 정리해 개선 과제로 관리",
+      stack: ["LLM", "Prompt Engineering", "OCR", "의료문서 구조화", "서비스 운영"],
+      links: []
     },
     {
-      title: "부적절 공고 자동 분류 모델",
-      period: "2024.09 – 2024.12",
-      role: "팀 프로젝트(3인) · 모델링 담당",
-      summary: "허위·과장 표현이 포함된 채용공고를 분류하는 텍스트 분류 모델",
-      problem: "수작업 검수에 의존해 검수 인력의 부담이 크고 판단 기준이 사람마다 다름",
+      title: "식약처 인허가 연계 AI 의료기기 임상연구 운영",
+      period: "2023.11 – 2026.07",
+      role: "서울대학교병원 · 프로젝트 PM",
+      summary: "AI 기반 소프트웨어 의료기기의 임상적 성능을 평가하고 식약처 인허가에 필요한 임상시험을 기획부터 결과 보고까지 운영",
+      problem: "AI 의료기기의 성능을 규제 기준에 맞는 방식으로 입증해야 하고, 개발사·임상의·병원 부서·관계 기관의 일정을 함께 맞춰야 함",
       approach: [
-        "KoBERT 기반 분류 모델을 파인튜닝하고, 클래스 불균형은 가중치 손실로 보정",
-        "오분류 사례를 유형별로 분석해 라벨 가이드라인을 팀과 함께 재정의"
+        "연구 목표·일정·예산 수립, 연구계획서와 증례기록서(CRF) 작성 참여",
+        "IRB 심의 준비와 식약처 임상시험계획 승인 절차 지원, 보완 요청 대응",
+        "임상의와 함께 참조표준(Reference Standard)을 구축하고 AI 의료기기 성능 평가 수행"
       ],
       results: [
-        "F1 0.71 → 0.86",
-        "검수 대상 공고 수를 약 40% 줄일 수 있는 임계값 제안"
+        "임상시험 설계 → 규제 대응 → 데이터 구축 → 성능 평가 → 결과 보고까지 End-to-End 운영",
+        "연구자·개발사·임상의·유관 부서 간 협업 체계 구축"
       ],
-      decisions: "정밀도와 재현율 중 재현율을 우선한 이유를 리포트로 작성해 공유",
-      stack: ["Python", "Hugging Face Transformers", "PyTorch", "Weights & Biases"],
-      links: [{ label: "GitHub", url: "https://github.com/your-id/ad-classifier" }]
+      decisions: "연구계획서, CRF, IRB 문서, 결과보고서 작성으로 전 과정을 문서화",
+      stack: ["AI 성능 평가", "Reference Standard", "임상시험 설계", "규제 대응"],
+      links: []
     },
     {
-      title: "LLM 요약 품질 평가 파이프라인",
-      period: "2024.05 – 2024.07",
-      role: "개인 프로젝트",
-      summary: "로컬 LLM과 API 모델의 요약 품질과 비용을 같은 기준으로 비교하는 평가 도구",
-      problem: "모델을 바꿀 때마다 품질 비교가 감에 의존함",
+      title: "의료 AI 경진대회·데이터톤 기획 및 운영 총괄",
+      period: "2023.11 – 2026.07",
+      role: "서울대학교병원 · 기획·운영 총괄",
+      summary: "임상 데이터 기반 AI 모델 개발을 활성화하기 위한 의료 AI 경진대회와 데이터톤의 기획, 실행, 평가, 사후 개선",
+      problem: "민감한 임상 데이터를 외부 참가자에게 안전하게 제공하면서도 공정하게 평가할 수 있는 운영 체계가 필요함",
       approach: [
-        "LLM-as-a-judge 채점과 사람 평가를 함께 수집해 상관관계 확인",
-        "Ollama로 로컬 모델을 띄워 비용·속도·품질을 한 표로 비교"
+        "연구 주제와 데이터 제공 범위 설정, 평가 체계와 심사 기준 설계",
+        "데이터 비식별화, 클라우드 분석 환경 구성, 계정 발급과 데이터 접근 권한·보안 정책 운영",
+        "참가자 기술지원 프로세스 운영, 예선·본선 평가와 시상 진행"
       ],
-      results: ["사람 평가와 자동 평가의 상관계수 0.78 확인 후 회귀 테스트에 활용"],
-      decisions: "평가 기준표와 실험 결과를 README에 정리",
-      stack: ["Python", "Ollama", "OpenAI API", "pandas"],
-      links: [{ label: "GitHub", url: "https://github.com/your-id/summary-eval" }]
+      results: [
+        "데이터 제공부터 분석 환경, 심사, 사후 평가까지 전 과정 운영 체계 수립",
+        "임상 데이터 활용을 위한 보안·접근 권한 관리 체계 운영"
+      ],
+      decisions: "참여자 설문과 기술지원 현황을 분석한 운영 결과 보고서를 작성하고 절차를 표준화",
+      stack: ["클라우드 분석 환경", "데이터 비식별화", "접근 권한 관리", "평가 체계 설계"],
+      links: []
+    },
+    {
+      title: "PET 영상 기반 뇌대사·인지저하 패턴 정량화 AI",
+      period: "2022.01 – 2023.10",
+      role: "서울대학교 의과대학 핵의학과 · 연구원(데이터 사이언티스트)",
+      summary: "PET 영상에서 뇌대사와 인지저하 관련 패턴을 정량화하는 AI 분석 모델 개발 연구",
+      problem: "PET 영상에서 인지저하와 관련된 뇌대사 패턴을 정량적인 지표로 뽑아내는 방법이 필요함",
+      approach: [
+        "PET 영상 기반 뇌대사·인지저하 관련 영상 바이오마커 연구",
+        "의료영상 데이터 분석, 정량 지표 추출, AI 모델 개발 연구 참여"
+      ],
+      results: [
+        "특허 등록 (제10-2818384호, 발명자 참여)",
+        "관련 연구 결과 학술논문 게재 참여"
+      ],
+      decisions: "연구 결과를 논문과 특허 명세서로 정리",
+      stack: ["의료영상 분석", "PET", "정량 지표 추출", "AI 모델 개발"],
+      links: []
     }
   ],
 
   experience: [
     {
-      company: "회사명 (예시)",
-      position: "AI 엔지니어 인턴",
-      period: "2025.01 – 2025.06",
+      company: "서울대학교병원",
+      position: "헬스케어AI연구원 · 데이터 엔지니어",
+      period: "2023.11 – 2026.07",
       bullets: [
-        "사내 문서 검색 RAG 시스템 프로토타입 개발 및 사용자 테스트",
-        "주간 실험 리포트 작성 및 코드 리뷰 참여"
+        "기술연구센터 업무 총괄",
+        "AI 진료지원 서비스(HIS.AI) 개발·운영 및 AI 연구 생태계 구축",
+        "식약처 인허가를 위한 AI 임상연구 운영, 의료 AI 경진대회·데이터톤 운영",
+        "연구용 의료데이터 엔지니어링 및 비식별화"
+      ]
+    },
+    {
+      company: "서울대학교 의과대학",
+      position: "핵의학과 연구원 · 데이터 사이언티스트",
+      period: "2022.01 – 2023.10",
+      bullets: [
+        "PET 영상 기반 뇌대사·인지저하 패턴 정량화 AI 모델 개발 연구",
+        "특허 발명자 참여 및 학술논문 게재"
+      ]
+    },
+    {
+      company: "인터로이드 (구 에이아이더뉴트리진)",
+      position: "AI솔루션팀 주임연구원 · 데이터 엔지니어",
+      period: "2021.04 – 2022.01",
+      bullets: [
+        "우리은행 마이데이터 프로젝트: AI 알고리즘 팀에서 고객 세분화 파트 담당",
+        "한국지능정보사회진흥원(NIA) 데이터 구축 사업: 데이터 엔지니어링 파트 담당, 데이터 구축·가공"
       ]
     }
   ],
 
   education: [
-    { school: "○○대학교", major: "컴퓨터공학과 학사", period: "2019.03 – 2025.02", note: "" }
+    { school: "연세대학교 (원주)", major: "정보통계학 학사", period: "2014.03 – 2020.02", note: "" }
   ],
 
-  // 자격증, 수상, 발표, 오픈소스 기여 등. 필요 없으면 빈 배열 [] 로 두세요.
   extras: [
-    { title: "정보처리기사", detail: "2024.06" },
-    { title: "교내 AI 해커톤 우수상", detail: "2024.11 · LLM 기반 공고 요약 서비스" }
+    { title: "특허 등록", detail: "인공지능 기반 뇌대사 인지저하 패턴 점수를 초기시간획득 아밀로이드 PET 영상으로부터 추출하는 방법 · 제10-2818384호 · 2025.06" },
+    { title: "논문 (공저)", detail: "Symmetric and Profound Monoaminergic Degeneration in Parkinson's Disease with Premotor REM Sleep Behavior Disorder · Journal of Parkinson's Disease · DOI 10.3233/JPD-230459" },
+    { title: "사회조사분석사 2급", detail: "2019.05 · 한국산업인력공단" }
   ]
 };
