@@ -144,6 +144,37 @@
       <p class="meta">${esc(e.major)}${e.note ? ` · ${esc(e.note)}` : ""}</p></div>`
   );
 
+  /* ── 참여 연구과제 (요약 + 펼쳐 보기) ── */
+  const rs = d.research;
+  const research = rs && rs.items && rs.items.length
+    ? (() => {
+        const tagged = rs.items.filter((r) => r.tag);
+        const tagNote = [...new Set(tagged.map((r) => r.tag))]
+          .map((t) => `${t} 과제 ${tagged.filter((r) => r.tag === t).length}건`).join(" · ");
+        return `<div class="research reveal">
+          <div class="rs-summary">
+            <div class="rs-count"><b>${rs.items.length}</b><span>건</span></div>
+            <div class="rs-text">
+              <p class="rs-title">연구과제 ${rs.items.length}건 참여${tagNote ? ` <span class="rs-note">· ${esc(tagNote)}</span>` : ""}</p>
+              <div class="chips">${(rs.themes || []).map((t) => `<span class="chip chip-sm">${esc(t)}</span>`).join("")}</div>
+            </div>
+          </div>
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="research-list" data-label="전체 과제 보기">
+            <span class="more-text">전체 과제 보기</span><span class="more-icon" aria-hidden="true"></span>
+          </button>
+          <ol class="rs-list" id="research-list" hidden>
+            ${rs.items.map((r) => `<li>
+              <span class="rs-period">${esc(r.period)}</span>
+              <span class="rs-body">
+                <span class="rs-name">${esc(r.title)}${r.tag ? ` <em class="rs-tag">${esc(r.tag)}</em>` : ""}</span>
+                <span class="rs-meta">${esc(r.role)} · ${esc(r.host)}</span>
+              </span>
+            </li>`).join("")}
+          </ol>
+        </div>`;
+      })()
+    : "";
+
   const extras = (d.extras || []).length
     ? `<ul class="extras">${d.extras.map((x) => `<li class="reveal"><strong>${esc(x.title)}</strong><span>${esc(x.detail)}</span></li>`).join("")}</ul>`
     : "";
@@ -153,6 +184,7 @@
     ["projects", "프로젝트", projects],
     ["experience", "경력", experience],
     ["education", "학력", education],
+    ["research", "참여 연구과제", research],
     ["extras", "자격 · 수상 · 활동", extras]
   ].filter((s) => s[2]);
 
@@ -169,11 +201,11 @@
   app.addEventListener("click", (e) => {
     const btn = e.target.closest(".more-btn");
     if (!btn) return;
-    const card = btn.closest(".project");
+    const card = btn.closest(".project, .research");
     const detail = document.getElementById(btn.getAttribute("aria-controls"));
     const open = btn.getAttribute("aria-expanded") !== "true";
     btn.setAttribute("aria-expanded", String(open));
-    btn.querySelector(".more-text").textContent = open ? "접기" : "세부 내용 보기";
+    btn.querySelector(".more-text").textContent = open ? "접기" : (btn.dataset.label || "세부 내용 보기");
     detail.hidden = !open;
     card.classList.toggle("open", open);
     if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
