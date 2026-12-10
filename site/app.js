@@ -99,7 +99,7 @@
     ? `<div class="projects-grid">${d.projects
         .map(
           (pr, i) => `
-        <article class="project reveal ${i === 0 ? "featured" : ""}">
+        <article class="project reveal ${i === 0 ? "featured" : ""}" id="project-${i + 1}">
           <div class="project-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</div>
           <div class="project-head">
             <h3>${esc(pr.title)}</h3>
@@ -107,16 +107,20 @@
           </div>
           <p class="meta">${esc(pr.role)}</p>
           <p class="lead">${esc(pr.summary)}</p>
-          ${visuals(pr.visuals)}
-          <dl>
-            ${pr.problem ? `<dt>문제</dt><dd>${esc(pr.problem)}</dd>` : ""}
-            ${pr.approach?.length ? `<dt>접근</dt><dd>${list(pr.approach)}</dd>` : ""}
-            ${pr.results?.length ? `<dt>결과</dt><dd class="results">${list(pr.results)}</dd>` : ""}
-            ${pr.decisions ? `<dt>기록</dt><dd>${esc(pr.decisions)}</dd>` : ""}
-          </dl>
-          <div class="project-foot">
-            <div class="chips">${(pr.stack || []).map((s) => `<span class="chip chip-sm">${esc(s)}</span>`).join("")}</div>
-            <div class="links">${(pr.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>
+          ${pr.results?.length ? `<p class="key-result"><span>핵심 성과</span>${esc(pr.results[0])}</p>` : ""}
+          <div class="chips summary-chips">${(pr.stack || []).map((s) => `<span class="chip chip-sm">${esc(s)}</span>`).join("")}</div>
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="project-detail-${i + 1}">
+            <span class="more-text">세부 내용 보기</span><span class="more-icon" aria-hidden="true"></span>
+          </button>
+          <div class="project-detail" id="project-detail-${i + 1}" hidden>
+            ${visuals(pr.visuals)}
+            <dl>
+              ${pr.problem ? `<dt>문제</dt><dd>${esc(pr.problem)}</dd>` : ""}
+              ${pr.approach?.length ? `<dt>접근</dt><dd>${list(pr.approach)}</dd>` : ""}
+              ${pr.results?.length ? `<dt>결과</dt><dd class="results">${list(pr.results)}</dd>` : ""}
+              ${pr.decisions ? `<dt>기록</dt><dd>${esc(pr.decisions)}</dd>` : ""}
+            </dl>
+            ${(pr.links || []).length ? `<div class="links">${pr.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>` : ""}
           </div>
         </article>`
         )
@@ -160,6 +164,20 @@
   /* ── Nav links ── */
   const navLinks = document.getElementById("nav-links");
   navLinks.innerHTML = sections.map(([id, t]) => `<a href="#${id}" data-target="${id}">${t.split(" · ")[0]}</a>`).join("");
+
+  /* ── 프로젝트 세부 내용 펼치기/접기 ── */
+  app.addEventListener("click", (e) => {
+    const btn = e.target.closest(".more-btn");
+    if (!btn) return;
+    const card = btn.closest(".project");
+    const detail = document.getElementById(btn.getAttribute("aria-controls"));
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector(".more-text").textContent = open ? "접기" : "세부 내용 보기";
+    detail.hidden = !open;
+    card.classList.toggle("open", open);
+    if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+  });
 
   /* ── Theme (화면에서만 적용, 인쇄는 항상 흰 배경 문서) ── */
   try {
