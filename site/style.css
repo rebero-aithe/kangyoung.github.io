@@ -308,9 +308,12 @@ ul { margin: 0; }
   .rs-count span { font-size: 18px; font-weight: 700; color: var(--muted); }
   .rs-title { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
   .rs-note { font-size: 14px; font-weight: 500; color: var(--accent-2); }
-  .rs-list { list-style: none; margin: 20px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; animation: detail-in .35s ease; }
-  .rs-list li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 10px 12px; border-radius: 10px; }
-  .rs-list li:nth-child(odd) { background: var(--surface-2); }
+  .rs-list { margin: 0; padding: 16px 0 0 1.6em; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+  .rs-list li { padding: 8px 10px 8px 4px; border-radius: 8px; }
+  .rs-list li::marker { color: var(--accent); font-size: 13px; font-weight: 700; }
+  .rs-rest { padding-top: 2px; border-top: 0; animation: detail-in .35s ease; }
+  .rs-rest[hidden] { display: none; }
+  .research .more-btn { margin-top: 12px; }
   .rs-period { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 1px; }
   .rs-body { display: flex; flex-direction: column; gap: 2px; }
   .rs-name { font-size: 14px; font-weight: 600; line-height: 1.45; }
@@ -319,7 +322,6 @@ ul { margin: 0; }
   @media (max-width: 560px) {
     .research { padding: 20px; }
     .rs-summary { align-items: flex-start; gap: 14px; }
-    .rs-list li { grid-template-columns: 1fr; gap: 2px; }
   }
 
   /* Timeline */
@@ -465,8 +467,8 @@ ul { margin: 0; }
   .rs-count span { font-size: 9pt; color: var(--muted); }
   .rs-title { margin: 0 0 3pt; font-weight: 700; }
   .rs-note { font-weight: 500; color: var(--muted); }
-  .rs-list, .rs-list[hidden] { display: block !important; list-style: none; margin: 0; padding: 0; }
-  .rs-list li { display: grid; grid-template-columns: 78pt 1fr; gap: 8pt; padding: 2.5pt 0; border-top: 1px solid var(--line); break-inside: avoid; }
+  .rs-list, .rs-list[hidden] { display: block !important; margin: 0; padding: 0 0 0 14pt; }
+  .rs-list li { padding: 2pt 0; break-inside: avoid; }
   .rs-period { font-size: 8.5pt; color: var(--muted); white-space: nowrap; }
   .rs-body { display: block; }
   .rs-name { font-size: 9pt; font-weight: 600; }

@@ -148,6 +148,9 @@
   const rs = d.research;
   const research = rs && rs.items && rs.items.length
     ? (() => {
+        const previewN = Math.max(0, num(rs.preview) || 3);
+        const rest = rs.items.slice(previewN);
+        const rsItem = (r) => `<li><span class="rs-name">${esc(r.title)}${r.tag ? ` <em class="rs-tag">${esc(r.tag)}</em>` : ""}</span></li>`;
         const tagged = rs.items.filter((r) => r.tag);
         const tagNote = [...new Set(tagged.map((r) => r.tag))]
           .map((t) => `${t} 과제 ${tagged.filter((r) => r.tag === t).length}건`).join(" · ");
@@ -159,18 +162,11 @@
               <div class="chips">${(rs.themes || []).map((t) => `<span class="chip chip-sm">${esc(t)}</span>`).join("")}</div>
             </div>
           </div>
-          <button class="more-btn" type="button" aria-expanded="false" aria-controls="research-list" data-label="전체 과제 보기">
-            <span class="more-text">전체 과제 보기</span><span class="more-icon" aria-hidden="true"></span>
-          </button>
-          <ol class="rs-list" id="research-list" hidden>
-            ${rs.items.map((r) => `<li>
-              <span class="rs-period">${esc(r.period)}</span>
-              <span class="rs-body">
-                <span class="rs-name">${esc(r.title)}${r.tag ? ` <em class="rs-tag">${esc(r.tag)}</em>` : ""}</span>
-                <span class="rs-meta">${esc(r.role)} · ${esc(r.host)}</span>
-              </span>
-            </li>`).join("")}
-          </ol>
+          <ol class="rs-list">${rs.items.slice(0, previewN).map(rsItem).join("")}</ol>
+          ${rest.length ? `<ol class="rs-list rs-rest" id="research-rest" start="${previewN + 1}" hidden>${rest.map(rsItem).join("")}</ol>
+          <button class="more-btn" type="button" aria-expanded="false" aria-controls="research-rest" data-label="전체 과제 보기 (${rs.items.length}건)">
+            <span class="more-text">전체 과제 보기 (${rs.items.length}건)</span><span class="more-icon" aria-hidden="true"></span>
+          </button>` : ""}
         </div>`;
       })()
     : "";
