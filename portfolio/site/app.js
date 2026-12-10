@@ -1,0 +1,167 @@
+(function () {
+  const d = window.PORTFOLIO;
+  const app = document.getElementById("app");
+  const root = document.documentElement;
+
+  const esc = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const list = (items) => (items && items.length ? `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : "");
+  const section = (id, title, body, extraClass = "") =>
+    body ? `<section id="${id}" class="section ${extraClass}"><h2 class="reveal">${title}</h2>${body}</section>` : "";
+
+  const p = d.profile;
+  document.title = `${p.name} | ${p.role}`;
+  document.getElementById("brand").textContent = p.name;
+
+  /* ── Hero ── */
+  const highlights = (p.highlights || []).length
+    ? `<div class="highlights">${p.highlights
+        .map((h) => `<div class="stat reveal"><div class="stat-value">${esc(h.value)}</div><div class="stat-label">${esc(h.label)}</div></div>`)
+        .join("")}</div>`
+    : "";
+
+  const hero = `
+    <header class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow reveal">Portfolio</p>
+        <h1 class="reveal">${esc(p.name)}</h1>
+        <p class="role reveal">${esc(p.role)}</p>
+        <p class="summary reveal">${esc(p.summary)}</p>
+        <ul class="contacts reveal">
+          ${p.contacts.map((c) => `<li><a href="${esc(c.url)}"><span>${esc(c.label)}</span>${esc(c.value)}</a></li>`).join("")}
+        </ul>
+        ${highlights}
+      </div>
+      <a class="scroll-hint" href="#skills" aria-label="아래로">↓</a>
+    </header>`;
+
+  /* ── Skills ── */
+  const skills = (d.skills || []).length
+    ? `<div class="skills-grid">${d.skills
+        .map(
+          (g) => `<div class="skill-card reveal"><div class="skill-group">${esc(g.group)}</div>
+            <div class="chips">${g.items.map((i) => `<span class="chip">${esc(i)}</span>`).join("")}</div></div>`
+        )
+        .join("")}</div>`
+    : "";
+
+  /* ── Projects ── */
+  const projects = (d.projects || []).length
+    ? `<div class="projects-grid">${d.projects
+        .map(
+          (pr, i) => `
+        <article class="project reveal ${i === 0 ? "featured" : ""}">
+          <div class="project-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</div>
+          <div class="project-head">
+            <h3>${esc(pr.title)}</h3>
+            <span class="period">${esc(pr.period)}</span>
+          </div>
+          <p class="meta">${esc(pr.role)}</p>
+          <p class="lead">${esc(pr.summary)}</p>
+          <dl>
+            ${pr.problem ? `<dt>문제</dt><dd>${esc(pr.problem)}</dd>` : ""}
+            ${pr.approach?.length ? `<dt>접근</dt><dd>${list(pr.approach)}</dd>` : ""}
+            ${pr.results?.length ? `<dt>결과</dt><dd class="results">${list(pr.results)}</dd>` : ""}
+            ${pr.decisions ? `<dt>기록</dt><dd>${esc(pr.decisions)}</dd>` : ""}
+          </dl>
+          <div class="project-foot">
+            <div class="chips">${(pr.stack || []).map((s) => `<span class="chip chip-sm">${esc(s)}</span>`).join("")}</div>
+            <div class="links">${(pr.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>
+          </div>
+        </article>`
+        )
+        .join("")}</div>`
+    : "";
+
+  /* ── Timeline (경력·학력) ── */
+  const timeline = (items, map) => (items && items.length ? `<div class="timeline">${items.map(map).join("")}</div>` : "");
+
+  const experience = timeline(
+    d.experience,
+    (e) => `<div class="entry reveal">
+      <div class="entry-head"><strong>${esc(e.company)}</strong><span class="period">${esc(e.period)}</span></div>
+      <p class="meta">${esc(e.position)}</p>${list(e.bullets)}</div>`
+  );
+
+  const education = timeline(
+    d.education,
+    (e) => `<div class="entry reveal">
+      <div class="entry-head"><strong>${esc(e.school)}</strong><span class="period">${esc(e.period)}</span></div>
+      <p class="meta">${esc(e.major)}${e.note ? ` · ${esc(e.note)}` : ""}</p></div>`
+  );
+
+  const extras = (d.extras || []).length
+    ? `<ul class="extras">${d.extras.map((x) => `<li class="reveal"><strong>${esc(x.title)}</strong><span>${esc(x.detail)}</span></li>`).join("")}</ul>`
+    : "";
+
+  const sections = [
+    ["skills", "기술 스택", skills],
+    ["projects", "프로젝트", projects],
+    ["experience", "경력", experience],
+    ["education", "학력", education],
+    ["extras", "자격 · 수상 · 활동", extras]
+  ].filter((s) => s[2]);
+
+  app.innerHTML =
+    hero +
+    `<div class="wrap body">${sections.map(([id, t, b]) => section(id, t, b)).join("")}</div>` +
+    `<footer class="footer wrap">© ${new Date().getFullYear()} ${esc(p.name)}</footer>`;
+
+  /* ── Nav links ── */
+  const navLinks = document.getElementById("nav-links");
+  navLinks.innerHTML = sections.map(([id, t]) => `<a href="#${id}" data-target="${id}">${t.split(" · ")[0]}</a>`).join("");
+
+  /* ── Theme (화면에서만 적용, 인쇄는 항상 흰 배경 문서) ── */
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved) root.dataset.theme = saved;
+  } catch {}
+  document.getElementById("theme-btn").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+
+  /* ── Print / PDF ── */
+  document.getElementById("print-btn").addEventListener("click", () => window.print());
+  if (location.protocol.startsWith("http")) {
+    fetch("portfolio.pdf", { method: "HEAD" })
+      .then((r) => { if (r.ok) document.getElementById("pdf-link").hidden = false; })
+      .catch(() => {});
+  }
+
+  /* ── Scroll reveal ── */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    reveals.forEach((el, i) => { el.style.setProperty("--delay", `${Math.min(i % 6, 5) * 60}ms`); io.observe(el); });
+  }
+  window.addEventListener("beforeprint", () => reveals.forEach((el) => el.classList.add("in")));
+
+  /* ── 현재 섹션 표시 ── */
+  const navMap = new Map([...navLinks.querySelectorAll("a")].map((a) => [a.dataset.target, a]));
+  const spy = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) {
+        navMap.forEach((a) => a.classList.remove("active"));
+        navMap.get(e.target.id)?.classList.add("active");
+      }
+    }),
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  sections.forEach(([id]) => spy.observe(document.getElementById(id)));
+
+  /* ── 스크롤 시 내비게이션 배경 ── */
+  const nav = document.querySelector(".nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  root.dataset.ready = "true";
+})();

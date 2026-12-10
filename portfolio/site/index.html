@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <meta name="description" content="AI 개발자 포트폴리오" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav" aria-label="메뉴">
+    <a class="brand" href="#top" id="brand"></a>
+    <div class="nav-links" id="nav-links"></div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 전환"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+      <a id="pdf-link" class="btn" href="portfolio.pdf" download hidden>PDF</a>
+      <button id="print-btn" class="btn btn-ghost" type="button">인쇄 / PDF 저장</button>
+    </div>
+  </nav>
+
+  <main id="app"></main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

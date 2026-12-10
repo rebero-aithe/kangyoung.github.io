@@ -1,0 +1,12 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pdf": "node scripts/build-pdf.mjs",
+    "serve": "npx --yes serve site"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
