@@ -46,6 +46,54 @@
         .join("")}</div>`
     : "";
 
+  /* ── 프로젝트 결과 도표 (data.js의 visuals) ── */
+  const num = (n) => Number(n) || 0;
+
+  // 수치 비교 막대: from~to 범위가 있으면 연한 색으로 범위를 함께 표시
+  const compareVis = (v) => {
+    const max = num(v.max) || Math.max(...v.rows.map((r) => num(r.to ?? r.from)));
+    const pct = (x) => Math.max(0, Math.min(100, (num(x) / max) * 100));
+    const rows = v.rows
+      .map((r) => {
+        const a = pct(r.from), b = pct(r.to ?? r.from);
+        return `<div class="cmp-row${r.highlight ? " is-hl" : ""}">
+          <div class="cmp-label">${esc(r.label)}</div>
+          <div class="cmp-track" role="img" aria-label="${esc(r.label)}: ${esc(r.text)}">
+            <span class="cmp-bar" style="width:${a}%"></span>
+            ${b > a ? `<span class="cmp-range" style="left:${a}%;width:${b - a}%"></span>` : ""}
+          </div>
+          <div class="cmp-value">${esc(r.text)}</div>
+        </div>`;
+      })
+      .join("");
+    const ticks = [0, 0.5, 1].map((t) => `<span style="left:${t * 100}%">${Math.round(max * t)}${esc(v.unit || "")}</span>`).join("");
+    return `<figure class="vis vis-compare">
+      <figcaption>${esc(v.title)}${v.note ? `<b class="vis-note">${esc(v.note)}</b>` : ""}</figcaption>
+      ${rows}
+      <div class="cmp-axis"><div></div><div class="cmp-ticks">${ticks}</div><div></div></div>
+    </figure>`;
+  };
+
+  // 단계 흐름도: 화면이 좁으면 세로로 바뀜
+  const flowVis = (v) => `<figure class="vis vis-flow">
+      <figcaption>${esc(v.title)}</figcaption>
+      <ol class="flow">${v.steps
+        .map(
+          (s, i) => `<li class="flow-step${s.highlight ? " is-hl" : ""}">
+            <span class="flow-n">${i + 1}</span>
+            <span class="flow-label">${esc(s.label)}</span>
+            ${s.sub ? `<span class="flow-sub">${esc(s.sub)}</span>` : ""}
+          </li>`
+        )
+        .join("")}</ol>
+    </figure>`;
+
+  const visuals = (list) => {
+    if (!list || !list.length) return "";
+    const html = list.map((v) => (v.type === "compare" ? compareVis(v) : v.type === "flow" ? flowVis(v) : "")).join("");
+    return `<div class="visuals">${html}</div>`;
+  };
+
   /* ── Projects ── */
   const projects = (d.projects || []).length
     ? `<div class="projects-grid">${d.projects
@@ -59,6 +107,7 @@
           </div>
           <p class="meta">${esc(pr.role)}</p>
           <p class="lead">${esc(pr.summary)}</p>
+          ${visuals(pr.visuals)}
           <dl>
             ${pr.problem ? `<dt>문제</dt><dd>${esc(pr.problem)}</dd>` : ""}
             ${pr.approach?.length ? `<dt>접근</dt><dd>${list(pr.approach)}</dd>` : ""}

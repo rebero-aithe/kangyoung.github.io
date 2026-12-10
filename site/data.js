@@ -47,6 +47,30 @@ window.PORTFOLIO = {
       ],
       decisions: "진료 흐름 분석 결과와 사용자 피드백을 요구사항으로 정리해 개선 과제로 관리",
       stack: ["LLM", "Prompt Engineering", "OCR", "의료문서 구조화", "서비스 운영"],
+      visuals: [
+        {
+          type: "compare",
+          title: "신초진 환자 1명당 진료 전 정보 검토 시간",
+          unit: "분",
+          max: 60,
+          rows: [
+            { label: "도입 전 (수작업 검토)", from: 40, to: 60, text: "약 40~60분" },
+            { label: "HIS.AI 도입 후", from: 10, to: 10, text: "약 10분", highlight: true }
+          ],
+          note: "약 75~83% 단축"
+        },
+        {
+          type: "flow",
+          title: "서비스 처리 흐름",
+          steps: [
+            { label: "진료의뢰서·외부 기록 스캔본" },
+            { label: "OCR", sub: "모델 검토·선정" },
+            { label: "전처리·후처리", sub: "인식 성능 개선" },
+            { label: "LLM 요약·구조화", sub: "프롬프트 설계" },
+            { label: "의료진 검토", sub: "약 10분", highlight: true }
+          ]
+        }
+      ],
       links: []
     },
     {
@@ -66,6 +90,19 @@ window.PORTFOLIO = {
       ],
       decisions: "연구계획서, CRF, IRB 문서, 결과보고서 작성으로 전 과정을 문서화",
       stack: ["AI 성능 평가", "Reference Standard", "임상시험 설계", "규제 대응"],
+      visuals: [
+        {
+          type: "flow",
+          title: "End-to-End 임상연구 운영 범위",
+          steps: [
+            { label: "임상시험 설계", sub: "연구계획서·CRF" },
+            { label: "규제 대응", sub: "IRB·식약처 승인" },
+            { label: "데이터 구축", sub: "대상자 스크리닝" },
+            { label: "성능 평가", sub: "참조표준 구축" },
+            { label: "결과 보고", sub: "결과보고서", highlight: true }
+          ]
+        }
+      ],
       links: []
     },
     {
@@ -85,6 +122,19 @@ window.PORTFOLIO = {
       ],
       decisions: "참여자 설문과 기술지원 현황을 분석한 운영 결과 보고서를 작성하고 절차를 표준화",
       stack: ["클라우드 분석 환경", "데이터 비식별화", "접근 권한 관리", "평가 체계 설계"],
+      visuals: [
+        {
+          type: "flow",
+          title: "경진대회 운영 프로세스",
+          steps: [
+            { label: "주제·데이터 범위 설정" },
+            { label: "데이터 비식별화" },
+            { label: "클라우드 분석 환경", sub: "계정·접근 권한" },
+            { label: "예선·본선 평가", sub: "심사위원단" },
+            { label: "결과 보고·표준화", highlight: true }
+          ]
+        }
+      ],
       links: []
     },
     {
@@ -103,6 +153,19 @@ window.PORTFOLIO = {
       ],
       decisions: "연구 결과를 논문과 특허 명세서로 정리",
       stack: ["의료영상 분석", "PET", "정량 지표 추출", "AI 모델 개발"],
+      visuals: [
+        {
+          type: "flow",
+          title: "연구 흐름과 산출물",
+          steps: [
+            { label: "아밀로이드 PET 영상", sub: "초기시간획득" },
+            { label: "정량 지표 추출", sub: "영상 바이오마커" },
+            { label: "AI 모델", sub: "뇌대사 패턴 분석" },
+            { label: "인지저하 패턴 점수" },
+            { label: "특허 등록·논문", sub: "제10-2818384호", highlight: true }
+          ]
+        }
+      ],
       links: []
     }
   ],
